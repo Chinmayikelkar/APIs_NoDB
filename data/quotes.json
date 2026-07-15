@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "text": "The only way to do great work is to love what you do.",
+    "author": "Steve Jobs"
+  },
+  {
+    "id": 2,
+    "text": "Education is the most powerful weapon to change the world.",
+    "author": "Nelson Mandela"
+  },
+  {
+    "id": 3,
+    "text": "The future belongs to those who believe in the beauty of their dreams.",
+    "author": "Eleanor Roosevelt"
+  },
+  {
+    "id": 4,
+    "text": "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+    "author": "Winston Churchill"
+  },
+  {
+    "id": 5,
+    "text": "The beautiful thing about learning is that nobody can take it away from you.",
+    "author": "B.B. King"
+  }
+]

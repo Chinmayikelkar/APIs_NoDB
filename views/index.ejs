@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1><i class="fas fa-graduation-cap"></i> <%= title %></h1>
+        <p>Your ultimate study companion with APIs!</p>
+      </header>
+
+      <!-- Stats Dashboard -->
+      <section id="stats">
+        <div class="stat-card">
+          <i class="fas fa-book"></i>
+          <span id="resourceCount">0</span>
+          <label>Resources</label>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-clock"></i>
+          <span id="sessionCount">0</span>
+          <label>Sessions</label>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-heart"></i>
+          <span id="likeCount">0</span>
+          <label>Total Likes</label>
+        </div>
+      </section>
+
+      <!-- Quote Display -->
+      <section class="quote-section">
+        <div class="quote-container">
+          <p id="quoteText">Loading quote...</p>
+          <p id="quoteAuthor">- Author</p>
+        </div>
+        <button onclick="fetchQuote()" class="btn btn-primary">
+          <i class="fas fa-sync-alt"></i> New Quote
+        </button>
+      </section>
+
+      <!-- Resource Management -->
+      <section class="resource-section">
+        <h2><i class="fas fa-folder-open"></i> Study Resources</h2>
+
+        <!-- Add Resource Form -->
+        <form id="resourceForm" class="resource-form">
+          <input
+            type="text"
+            id="resourceTitle"
+            placeholder="Resource Title"
+            required
+          />
+          <textarea
+            id="resourceDescription"
+            placeholder="Description"
+            required
+          ></textarea>
+          <select id="resourceCategory" required>
+            <option value="">Select Category</option>
+            <option value="programming">Programming</option>
+            <option value="design">Design</option>
+            <option value="productivity">Productivity</option>
+            <option value="mathematics">Mathematics</option>
+            <option value="science">Science</option>
+          </select>
+          <button type="submit" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Resource
+          </button>
+        </form>
+
+        <!-- Resources List -->
+        <div id="resourcesList" class="resources-grid">
+          <!-- Resources will be rendered here -->
+        </div>
+      </section>
+
+      <!-- Study Timer -->
+      <section class="timer-section">
+        <h2><i class="fas fa-hourglass-half"></i> Study Timer</h2>
+        <div class="timer-display">
+          <span id="timerMinutes">25</span>
+          <span>:</span>
+          <span id="timerSeconds">00</span>
+        </div>
+        <div class="timer-controls">
+          <button onclick="startStudySession()" class="btn btn-primary">
+            <i class="fas fa-play"></i> Start Session
+          </button>
+          <button onclick="endStudySession()" class="btn btn-danger">
+            <i class="fas fa-stop"></i> End Session
+          </button>
+        </div>
+        <div id="sessionStatus"></div>
+      </section>
+
+      <!-- Test API Endpoints -->
+      <section class="api-test">
+        <h2><i class="fas fa-code"></i> Test API Endpoints</h2>
+        <div class="api-buttons">
+          <button
+            onclick="testAPI('/api/resources', 'GET')"
+            class="btn btn-info"
+          >
+            GET Resources
+          </button>
+          <button
+            onclick="testAPI('/api/quotes/random', 'GET')"
+            class="btn btn-info"
+          >
+            GET Quote
+          </button>
+          <button onclick="testAPI('/api/stats', 'GET')" class="btn btn-info">
+            GET Stats
+          </button>
+        </div>
+        <pre id="apiResponse">Click a button to test API</pre>
+      </section>
+
+      <footer>
+        <p>&copy; <%= currentYear %> Student Study Hub - Built with ❤️</p>
+      </footer>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
